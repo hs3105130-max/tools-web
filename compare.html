@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Tools | Truth Bites</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .compare-hero {
+            padding: 120px 5% 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+        }
+
+        .compare-selector-container {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 40px;
+            padding: 40px 5%;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .select-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .select-box:hover {
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .dropdown-style {
+            width: 100%;
+            padding: 15px;
+            background: #1a1c2c;
+            color: white;
+            border: 1px solid var(--accent-color);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .versus-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-grad);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
+            margin: 0 auto;
+        }
+
+        .comparison-table-wrapper {
+            margin: 60px 5%;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: none;
+            position: relative; /* Fixed: Added for absolute children */
+            min-height: 400px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table td {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-label {
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .winner-tag {
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            margin-left: 10px;
+        }
+
+        .tool-preview-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Animated Eagle Bird for Compare Page */
+        .eagle-container {
+            position: fixed;
+            top: 10%;
+            left: -150px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: eagleFlight 30s infinite linear;
+        }
+
+        .eagle {
+            width: 80px;
+            height: 20px;
+            background: #444;
+            clip-path: polygon(0% 50%, 25% 0%, 50% 50%, 75% 0%, 100% 50%, 50% 100%);
+            animation: eagleWing 0.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes eagleWing {
+            from { transform: scaleY(1); }
+            to { transform: scaleY(0.2); }
+        }
+
+        @keyframes eagleFlight {
+            0% { left: -150px; top: 10%; transform: rotate(5deg); }
+            50% { left: 110%; top: 20%; transform: rotate(-5deg); }
+            100% { left: -150px; top: 10%; transform: rotate(5deg); }
+        }
+
+        /* The King & His Crown Animation - TOP ENTRY */
+        .king-ceremony-area {
+            position: fixed; /* Fixed to follow scroll and entry from very top */
+            top: -300px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2000;
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .the-king {
+            width: 60px;
+            height: 100px;
+            position: relative;
+            transform: scale(1.2);
+        }
+
+        .king-crown-on-head {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.2rem;
+            transition: all 0.8s ease;
+            filter: drop-shadow(0 0 10px gold);
+        }
+
+        .king-head-main { 
+            width: 30px; 
+            height: 30px; 
+            background: #ffd700; 
+            border-radius: 50%; 
+            margin: 0 auto; 
+            border: 2px solid #fff;
+        }
+
+        .king-robe { 
+            width: 40px; 
+            height: 55px; 
+            background: #ff0844; 
+            border-radius: 10px 10px 5px 5px;
+            margin: -2px auto;
+            position: relative;
+        }
+
+        .king-hand {
+            position: absolute;
+            width: 25px;
+            height: 8px;
+            background: #ffd700;
+            top: 15px;
+            border-radius: 5px;
+            transition: 0.5s;
+        }
+        .hand-left { left: -15px; transform: rotate(20deg); }
+        .hand-right { right: -15px; transform: rotate(-20deg); }
+
+        /* Animation States */
+        .giving-crown .king-crown-on-head {
+            top: 160px; /* Move crown down to the tool */
+            transform: translateX(-50%) rotate(360deg) scale(1.5);
+            opacity: 0.8;
+        }
+
+        .giving-crown .hand-left, 
+        .giving-crown .hand-right {
+            top: -20px; /* Raising hands to head */
+            transform: rotate(0);
+        }
+
+        .speech-bubble-king {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 320px;
+            position: absolute;
+            top: 130px; /* Below the king now */
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+            display: none;
+            text-align: center;
+            border: 2px solid gold;
+            animation: magicAppear 0.5s forwards;
+        }
+
+        @keyframes magicAppear {
+            from { opacity: 0; transform: translateY(20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .speech-bubble-king::before {
+            content: '📜 ROYAL DECREE';
+            display: block;
+            font-weight: 900;
+            color: gold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .urdu-text {
+            font-size: 1.2rem;
+            color: #ffd700;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .floating-crown {
+            position: absolute;
+            font-size: 3rem;
+            top: -40px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        @keyframes walkIn {
+            from { left: -100px; opacity: 0; }
+            to { left: var(--target-x); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div id="mainWrapper">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+
+        <div class="eagle-container">
+            <div class="eagle"></div>
+        </div>
+
+        <header>
+            <div class="logo-container">
+                <img src="truth_bites_logo.png" alt="Truth Bites Logo" class="logo-img">
+                <span class="logo-text">Truth Bites</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="compare.html" class="active">Compare Tools</a></li>
+                    <li><a href="why.html">Why?</a></li>
+                    <li><a href="oj.html">OJ (Jobs)</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="compare-hero">
+            <h1 class="glow-text">Tool Wars: Battlegrounds</h1>
+            <p>Select two tools to see which one reigns supreme for your workflow.</p>
+        </section>
+
+        <div class="compare-selector-container">
+            <div class="select-box">
+                <div id="icon1" class="tool-preview-icon">❓</div>
+                <h3>Tool One</h3>
+                <select id="toolSelect1" class="dropdown-style" onchange="performComparison()">
+                    <option value="">Select Tool...</option>
+                </select>
+            </div>
+
+            <div class="versus-circle">VS</div>
+
+            <div class="select-box">
+                <div id="icon2" class="tool-preview-icon">❓</div>
+                <h3>Tool Two</h3>
+                <select id="toolSelect2" class="dropdown-style" onchange="performComparison()">
+                    <option value="">Select Tool...</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="comparisonResults" class="comparison-table-wrapper">
+            <!-- The King Ceremony -->
+            <div id="kingCeremony" class="king-ceremony-area">
+                <div id="kingBubble" class="speech-bubble-king">
+                    <span id="kingEngReason"></span>
+                    <span id="kingUrduReason" class="urdu-text"></span>
+                </div>
+                <div class="the-king" id="kingSprite">
+                    <div id="movingCrown" class="king-crown-on-head">👑</div>
+                    <div class="king-head-main"></div>
+                    <div class="king-robe">
+                        <div class="king-hand hand-left"></div>
+                        <div class="king-hand hand-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th id="compName1">Tool A</th>
+                        <th>Features</th>
+                        <th id="compName2">Tool B</th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonBody">
+                    <!-- Results injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="ultra-footer">
+            <div class="footer-legal">
+                <p>&copy; 2026 Truth Bites | Precision Comparison Engine</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function populateSelects() {
+            const s1 = document.getElementById('toolSelect1');
+            const s2 = document.getElementById('toolSelect2');
+            
+            toolsData.forEach(tool => {
+                const opt = `<option value="${tool.name}">${tool.name}</option>`;
+                s1.innerHTML += opt;
+                s2.innerHTML += opt;
+            });
+        }
+
+        function createCompRow(label, val1, val2, highIsBetter = false) {
+            let win1 = "", win2 = "";
+            if(highIsBetter) {
+                if(parseInt(val1) > parseInt(val2)) win1 = '<span class="winner-tag">BEST</span>';
+                else if(parseInt(val2) > parseInt(val1)) win2 = '<span class="winner-tag">BEST</span>';
+            }
+
+            return `
+                <tr>
+                    <td><div style="font-size:1.1rem; color:white;">${val1} ${win1}</div></td>
+                    <td><div class="feature-label">${label}</div></td>
+                    <td><div style="font-size:1.1rem; color:white;">${val2} ${win2}</div></td>
+                </tr>
+            `;
+        }
+
+        function performComparison() {
+            const t1Name = document.getElementById('toolSelect1').value;
+            const t2Name = document.getElementById('toolSelect2').value;
+            if(!t1Name || !t2Name) return;
+
+            const t1 = toolsData.find(t => t.name === t1Name);
+            const t2 = toolsData.find(t => t.name === t2Name);
+
+            // Reset King (Move him way up)
+            const ceremony = document.getElementById('kingCeremony');
+            const bubble = document.getElementById('kingBubble');
+            const sprite = document.getElementById('kingSprite');
+            const crown = document.getElementById('movingCrown');
+            
+            ceremony.style.top = '-400px';
+            sprite.classList.remove('giving-crown');
+            bubble.style.display = 'none';
+            crown.style.opacity = '1';
+
+            // Reset Icons
+            document.getElementById('icon1').innerText = t1.icon;
+            document.getElementById('icon2').innerText = t2.icon;
+            document.getElementById('compName1').innerText = t1.name;
+            document.getElementById('compName2').innerText = t2.name;
+
+            const results = document.getElementById('comparisonResults');
+            results.style.display = 'block';
+
+            const body = document.getElementById('comparisonBody');
+            body.innerHTML = `
+                ${createCompRow('Pricing Type', t1.type.toUpperCase(), t2.type.toUpperCase())}
+                ${createCompRow('Market Demand', t1.popularity + '%', t2.popularity + '%', true)}
+                ${createCompRow('Launch Date', t1.launchDate || 'N/A', t2.launchDate || 'N/A')}
+                ${createCompRow('Last Update', t1.lastUpdate || 'Recent', t2.lastUpdate || 'Recent')}
+                ${createCompRow('File Size', t1.size, t2.size)}
+                ${createCompRow('Platforms', t1.platforms.join(', '), t2.platforms.join(', '))}
+            `;
+
+            setTimeout(() => triggerKingCeremony(t1, t2), 500);
+        }
+
+        function triggerKingCeremony(t1, t2) {
+            const ceremony = document.getElementById('kingCeremony');
+            const sprite = document.getElementById('kingSprite');
+            const bubble = document.getElementById('kingBubble');
+            const engTxt = document.getElementById('kingEngReason');
+            const urduTxt = document.getElementById('kingUrduReason');
+            const crown = document.getElementById('movingCrown');
+            
+            const winnerId = t1.popularity >= t2.popularity ? 'icon1' : 'icon2';
+            const winnerIconBox = document.getElementById(winnerId);
+            const winner = t1.popularity >= t2.popularity ? t1 : t2;
+            
+            // Calculate winner location
+            const rect = winnerIconBox.getBoundingClientRect();
+            const targetX = rect.left + (rect.width / 2);
+            
+            // Phase 1: King flies from TOP
+            ceremony.style.left = `${targetX}px`;
+            ceremony.style.top = `${rect.top - 120}px`; 
+            
+            setTimeout(() => {
+                // Phase 2: King takes off crown
+                sprite.classList.add('giving-crown');
+                
+                setTimeout(() => {
+                    // Phase 3: Award Ceremony
+                    bubble.style.display = 'block';
+                    engTxt.innerHTML = `${winner.name} officially crowned as the market leader!`;
+                    urduTxt.innerHTML = `${winner.name} ko market ka asal badshah tasleem kiya jata hai!`;
+                    
+                    winnerIconBox.innerHTML = `<div style="position:relative; animation: bounce 0.5s infinite alternate;">
+                        <div style="position:absolute; top:-50px; left:50%; transform:translateX(-50%); font-size:3rem; filter: drop-shadow(0 0 15px gold);">👑</div>
+                        ${winner.icon}
+                    </div>`;
+                    
+                    crown.style.opacity = '0';
+
+                    // Phase 4: King Exits back to TOP after a delay of 10 seconds
+                    setTimeout(() => {
+                        ceremony.style.top = '-400px';
+                        setTimeout(() => bubble.style.display = 'none', 1000);
+                    }, 10000);
+                }, 800);
+            }, 1200);
+        }
+
+        document.addEventListener('DOMContentLoaded', populateSelects);
+    </script>
+</body>
+</html>

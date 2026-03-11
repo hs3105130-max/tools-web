@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth Bites | Explore Free & Paid Tech Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="mainWrapper">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        
+        <!-- Magical Flying Bird -->
+        <div class="bird-container">
+            <div class="bird">
+                <div class="bird-body"></div>
+                <div class="wing wing-left"></div>
+                <div class="wing wing-right"></div>
+            </div>
+        </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="truth_bites_logo.png" alt="Truth Bites Logo" class="logo-img" id="mainLogo">
+            <span class="logo-text">Truth Bites</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="compare.html">Compare Tools</a></li>
+                <li><a href="why.html">Why?</a></li>
+                <li><a href="oj.html">OJ (Jobs)</a></li>
+                <li><a href="#" class="premium-badge-link"><span class="pulse-icon">⭐</span> Premium Features</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h1>The Truth About Every Tool.</h1>
+            <p>We analyze thousands of Chrome extensions, social media tools, and editing software to tell you what's free, what's paid, and what's actually worth your time.</p>
+            <div class="hero-btns">
+                <button class="cta-button" onclick="document.getElementById('tools').scrollIntoView({behavior: 'smooth'})">Explore All Tools</button>
+            </div>
+        </section>
+
+        <section class="tools-section" id="tools">
+            <div class="section-header">
+                <h2>Discovery Engine</h2>
+                <div class="filter-container" id="filterContainer">
+                    <button class="filter-btn active" onclick="filterTools('all')">All Tools</button>
+                    <button class="filter-btn" onclick="filterTools('video')">Video</button>
+                    <button class="filter-btn" onclick="filterTools('social')">Social</button>
+                    <button class="filter-btn" onclick="filterTools('seo')">SEO</button>
+                    <button class="filter-btn" onclick="filterTools('ai')">AI Tools</button>
+                    <button class="filter-btn" onclick="filterTools('graphics')">Graphics</button>
+                    <button class="filter-btn" onclick="filterTools('uiux')">UI/UX</button>
+                    <button class="filter-btn" onclick="filterTools('marketing')">Marketing</button>
+                    <button class="filter-btn" onclick="filterTools('web')">Web Build</button>
+                    <button class="filter-btn" onclick="filterTools('trading')">Trading</button>
+                    <button class="filter-btn" onclick="filterTools('extension')">Extensions</button>
+                </div>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Tools will be injected by JavaScript -->
+            </div>
+        </section>
+    </main>
+    </div> <!-- End mainWrapper -->
+
+
+    <!-- Notifications -->
+    <div id="notificationStack"></div>
+
+    <footer class="ultra-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <h2 class="glow-logo">TRUTH <span>BITES</span></h2>
+                <p class="brand-desc">The most powerful directory of digital tools, hand-picked for the modern creator.</p>
+                <div class="footer-stats">
+                    <div class="stat-item"><span class="stat-num">250+</span> Tools</div>
+                    <div class="stat-item"><span class="stat-num">50+</span> Exts</div>
+                    <div class="stat-item"><span class="stat-num">Daily</span> Updates</div>
+                </div>
+            </div>
+            
+            <div class="footer-col tools-col">
+                <h4>Social Presence</h4>
+                <div class="social-pills">
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="Instagram">IG</a>
+                    <a href="#" title="LinkedIn">IN</a>
+                    <a href="#" title="Discord">DC</a>
+                </div>
+            </div>
+
+            <div class="footer-col timer-col">
+                <div class="timer-display-box">
+                    <span class="timer-status">● SYSTEM LIVE</span>
+                    <div id="countdownTimer" class="mega-timer">00:00:00</div>
+                    <p>Time until next 12:00 AM Tool Drop</p>
+                    <div id="realTimeClock" class="clock-badge">00:00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Walking Man Track -->
+        <div class="walking-track">
+            <div class="walking-man">
+                <div class="man-head"></div>
+                <div class="man-body"></div>
+                <div class="man-leg leg-1"></div>
+                <div class="man-leg leg-2"></div>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <p>&copy; 2026 Truth Bites | Global Directory | <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
